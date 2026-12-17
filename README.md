@@ -17,20 +17,39 @@ Random value generators for **Pure** primitive types.
 
 | Type | Implements | Generates |
 |------|-----------|-----------|
+| `RandomBool` | `IBool` | A random boolean |
 | `RandomChar` | `IChar` | A random Unicode character |
+| `RandomString` | `IString` | A random string |
 | `RandomDate` | `IDate` | A random date |
 | `RandomTime` | `ITime` | A random time |
 | `RandomDateTime` | `IDateTime` | A random date-time |
-| `RandomInt` / `RandomLong` / `RandomDouble` / etc. | `INumber<T>` | Random numeric values |
+| `RandomDayOfWeek` | `IDayOfWeek` | A random day of the week |
+| `RandomInt` | `INumber<int>` | A random `int` |
+| `RandomUInt` | `INumber<uint>` | A random `uint` |
+| `RandomUShort` | `INumber<ushort>` | A random `ushort` |
+| `RandomFloat` | `INumber<float>` | A random `float` |
+| `RandomDouble` | `INumber<double>` | A random `double` |
+| `RandomDecimal` | `INumber<decimal>` | A random `decimal` |
 
 ### Collections
 
+Each collection type implements `IEnumerable<T>` and yields a random number of random elements by default; an `INumber<ushort>` count can be supplied.
+
 | Type | Generates |
 |------|-----------|
+| `RandomBoolCollection` | Random sequence of `IBool` values |
 | `RandomCharCollection` | Random sequence of `IChar` values |
+| `RandomStringCollection` | Random sequence of `IString` values |
 | `RandomDateCollection` | Random sequence of `IDate` values |
 | `RandomTimeCollection` | Random sequence of `ITime` values |
 | `RandomDateTimeCollection` | Random sequence of `IDateTime` values |
+| `RandomDayOfWeekCollection` | Random sequence of `IDayOfWeek` values |
+| `RandomIntCollection` | Random sequence of `INumber<int>` values |
+| `RandomUIntCollection` | Random sequence of `INumber<uint>` values |
+| `RandomUShortCollection` | Random sequence of `INumber<ushort>` values |
+| `RandomFloatCollection` | Random sequence of `INumber<float>` values |
+| `RandomDoubleCollection` | Random sequence of `INumber<double>` values |
+| `RandomDecimalCollection` | Random sequence of `INumber<decimal>` values |
 
 ## Design Principles
 
