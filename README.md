@@ -20,16 +20,20 @@ Random value generators for **Pure** primitive types.
 | `RandomBool` | `IBool` | A random boolean |
 | `RandomChar` | `IChar` | A random Unicode character |
 | `RandomString` | `IString` | A random string |
-| `RandomDate` | `IDate` | A random date |
+| `RandomDate` | `IDate` | A random date from 0001-01-01 to 9999-12-31 |
 | `RandomTime` | `ITime` | A random time |
 | `RandomDateTime` | `IDateTime` | A random date-time |
-| `RandomDayOfWeek` | `IDayOfWeek` | A random day of the week |
+| `RandomDayOfWeek` | `IDayOfWeek` | A random day of the week, from 1 (Monday) to 7 (Sunday) |
 | `RandomInt` | `INumber<int>` | A random `int` |
 | `RandomUInt` | `INumber<uint>` | A random `uint` |
 | `RandomUShort` | `INumber<ushort>` | A random `ushort` |
 | `RandomFloat` | `INumber<float>` | A random `float` |
 | `RandomDouble` | `INumber<double>` | A random `double` |
 | `RandomDecimal` | `INumber<decimal>` | A random `decimal` |
+
+### Bounds
+
+Maximums are exclusive, as in `System.Random.Next`: a generated value is greater than or equal to the minimum and less than the maximum. This applies to every constructor that accepts bounds, and to the default bounds too, so `RandomInt` never generates `int.MaxValue` and `RandomChar` never generates `char.MaxValue`. If both bounds are equal, that value is always generated.
 
 ### Collections
 
