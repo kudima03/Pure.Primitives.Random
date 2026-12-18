@@ -48,6 +48,22 @@ public sealed record RandomCharTests
     }
 
     [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RandomChar().Equals(new RandomChar())
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RandomChar().Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowsExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() => new RandomChar().GetHashCode());

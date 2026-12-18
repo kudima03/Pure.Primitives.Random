@@ -17,7 +17,7 @@ public sealed record RandomString : IString
         : this(Random.Shared) { }
 
     public RandomString(Random random)
-        : this(new RandomUShort(random)) { }
+        : this(new RandomUShort(random), random) { }
 
     public RandomString(INumber<ushort> length)
         : this(length, Random.Shared) { }
@@ -63,6 +63,11 @@ public sealed record RandomString : IString
     public IEnumerator<IChar> GetEnumerator()
     {
         return _lazyValue.Value.Select(x => new Char(x)).GetEnumerator();
+    }
+
+    public bool Equals(RandomString? other)
+    {
+        throw new NotSupportedException();
     }
 
     public override int GetHashCode()

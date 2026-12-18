@@ -34,6 +34,11 @@ public sealed record RandomDecimalCollection : IEnumerable<INumber<decimal>>
             .GetEnumerator();
     }
 
+    public bool Equals(RandomDecimalCollection? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -13,7 +13,7 @@ public sealed record RandomDayOfWeek : IDayOfWeek
         : this(Random.Shared) { }
 
     public RandomDayOfWeek(Random random)
-        : this(new RandomUShort(new MinUshort(), new UShort(8), random)) { }
+        : this(new RandomUShort(new UShort(1), new UShort(8), random)) { }
 
     private RandomDayOfWeek(INumber<ushort> dayNumberValue)
     {
@@ -21,6 +21,11 @@ public sealed record RandomDayOfWeek : IDayOfWeek
     }
 
     public INumber<ushort> DayNumberValue { get; }
+
+    public bool Equals(RandomDayOfWeek? other)
+    {
+        throw new NotSupportedException();
+    }
 
     public override int GetHashCode()
     {

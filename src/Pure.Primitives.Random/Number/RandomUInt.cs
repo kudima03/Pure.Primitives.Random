@@ -31,6 +31,11 @@ public sealed record RandomUInt : INumber<uint>
 
     public uint NumberValue => _lazyValue.Value;
 
+    public bool Equals(RandomUInt? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

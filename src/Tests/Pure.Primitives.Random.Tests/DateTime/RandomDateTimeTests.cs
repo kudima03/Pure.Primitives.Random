@@ -8,6 +8,26 @@ using Random = System.Random;
 public sealed record RandomDateTimeTests
 {
     [Fact]
+    public void ProduceFirstSupportedDate()
+    {
+        IDateTime date = new RandomDateTime(new MinimumRandom());
+
+        Assert.Equal(1, date.Year.NumberValue);
+        Assert.Equal(1, date.Month.NumberValue);
+        Assert.Equal(1, date.Day.NumberValue);
+    }
+
+    [Fact]
+    public void ProduceLastSupportedDate()
+    {
+        IDateTime date = new RandomDateTime(new MaximumRandom());
+
+        Assert.Equal(9999, date.Year.NumberValue);
+        Assert.Equal(12, date.Month.NumberValue);
+        Assert.Equal(31, date.Day.NumberValue);
+    }
+
+    [Fact]
     public void ProduceCorrectDateTime()
     {
         Random random = new Random();
@@ -226,6 +246,22 @@ public sealed record RandomDateTimeTests
         double stdDev = Math.Sqrt(variance);
 
         Assert.InRange(stdDev, 255, 325);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RandomDateTime().Equals(new RandomDateTime())
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RandomDateTime().Equals(new object())
+        );
     }
 
     [Fact]

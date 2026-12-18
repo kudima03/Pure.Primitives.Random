@@ -6,6 +6,41 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** `Equals` now throws `NotSupportedException` on every type, as
+  `GetHashCode` and `ToString` already did. This also affects `==` and `!=`
+  between two different instances of the same concrete type, `x == null` on a
+  non-null variable of a concrete type (use `x is null` instead), and APIs
+  that call `Equals` internally, such as `List<T>.Contains`. Compare the
+  underlying values instead.
+- Values produced by a given seed change for the types fixed below. Update
+  any test that expects specific values from a seeded `Random`:
+  - `RandomDayOfWeek` and `RandomDayOfWeekCollection`: most days differ.
+  - `RandomString(Random)`: the characters now depend on the seed. The length
+    for a given seed is unchanged.
+  - `RandomStringCollection(Random)` and
+    `RandomStringCollection(INumber<ushort>, Random)`: the string lengths can
+    differ too, because the characters now come from the same `Random`.
+  - `RandomDate`, `RandomDateTime` and their collections: a date can be one
+    day later than before.
+- Updated the `Pure.Primitives` dependency from 3.8.0 to 4.0.0.
+
+### Fixed
+
+- `RandomDayOfWeek` and `RandomDayOfWeekCollection` no longer generate `0`,
+  which is not a day of the week. They generate only 1 (Monday) to 7 (Sunday).
+- `RandomString(Random)` now uses the given `Random` for the characters, not
+  only for the length, so equal seeds give equal strings.
+- `RandomStringCollection(Random)` and
+  `RandomStringCollection(INumber<ushort>, Random)` now use the given `Random`
+  for the characters, not only for the lengths. Equal seeds therefore give
+  equal strings when the strings are read in the same order.
+- `RandomDate`, `RandomDateTime` and their collections can now generate
+  9999-12-31, so they cover the whole range from 0001-01-01 to 9999-12-31.
+
 ## [0.10.0] — 2026-11-11
 
 ### Added

@@ -34,6 +34,11 @@ public sealed record RandomDoubleCollection : IEnumerable<INumber<double>>
             .GetEnumerator();
     }
 
+    public bool Equals(RandomDoubleCollection? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

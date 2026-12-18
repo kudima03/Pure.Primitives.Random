@@ -21,6 +21,11 @@ public sealed record RandomBool : IBool
 
     public bool BoolValue => _lazyBool.Value;
 
+    public bool Equals(RandomBool? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

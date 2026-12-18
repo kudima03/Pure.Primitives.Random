@@ -15,12 +15,35 @@ public sealed record RandomStringTests
     [Fact]
     public void ProduceValuesInBounds()
     {
-        INumber<ushort> maxChar = new RandomUShort(new MinUshort(), new UShort(128));
+        INumber<ushort> maxChar = new RandomUShort(new UShort(1), new UShort(128));
         IString str = new RandomString(
             new Char(char.MinValue),
             new Char(Convert.ToChar(maxChar.NumberValue))
         );
         Assert.True(str.All(x => x.CharValue >= 0 && x.CharValue < maxChar.NumberValue));
+    }
+
+    [Fact]
+    public void ProduceEqualStringsWithEqualSeeds()
+    {
+        Assert.Equal(
+            new RandomString(new Random(42)).TextValue,
+            new RandomString(new Random(42)).TextValue
+        );
+    }
+
+    [Fact]
+    public void ProduceCharactersOnlyFromProvidedRandom()
+    {
+        IString str = new RandomString(new MaximumRandom());
+        Assert.Equal([(char)(char.MaxValue - 1)], str.TextValue.Distinct());
+    }
+
+    [Fact]
+    public void ExcludeMaximumCharacter()
+    {
+        IString str = new RandomString(new UShort(1000), new Char('a'), new Char('b'));
+        Assert.Equal(new string('a', 1000), str.TextValue);
     }
 
     [Fact]
@@ -82,6 +105,22 @@ public sealed record RandomStringTests
         double stdDev = Math.Sqrt(variance);
 
         Assert.InRange(stdDev, 18000, 20000);
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RandomString(new MinUshort()).Equals(new RandomString(new MinUshort()))
+        );
+    }
+
+    [Fact]
+    public void ThrowsExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new RandomString(new MinUshort()).Equals(new object())
+        );
     }
 
     [Fact]

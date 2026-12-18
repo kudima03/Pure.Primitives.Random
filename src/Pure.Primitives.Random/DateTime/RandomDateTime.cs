@@ -72,6 +72,11 @@ public sealed record RandomDateTime : IDateTime
 
     public INumber<ushort> Nanosecond { get; }
 
+    public bool Equals(RandomDateTime? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

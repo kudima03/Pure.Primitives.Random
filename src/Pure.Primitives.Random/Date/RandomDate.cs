@@ -16,11 +16,7 @@ public sealed record RandomDate : IDate
     public RandomDate(Random random)
         : this(
             new Lazy<DateOnly>(() =>
-                DateOnly.MinValue.AddDays(
-                    random.Next(
-                        (System.DateTime.MaxValue - System.DateTime.MinValue).Days
-                    )
-                )
+                DateOnly.FromDayNumber(random.Next(DateOnly.MaxValue.DayNumber + 1))
             )
         )
     { }
@@ -35,6 +31,11 @@ public sealed record RandomDate : IDate
     public INumber<ushort> Month => new UShort((ushort)_lazyDateOnly.Value.Month);
 
     public INumber<ushort> Year => new UShort((ushort)_lazyDateOnly.Value.Year);
+
+    public bool Equals(RandomDate? other)
+    {
+        throw new NotSupportedException();
+    }
 
     public override int GetHashCode()
     {

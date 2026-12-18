@@ -21,6 +21,11 @@ public sealed record RandomDecimal : INumber<decimal>
 
     public decimal NumberValue => _lazyValue.Value;
 
+    public bool Equals(RandomDecimal? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
