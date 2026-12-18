@@ -32,6 +32,32 @@ public sealed record RandomDateCollectionTests
     }
 
     [Fact]
+    public void ProduceFirstSupportedDate()
+    {
+        IDate date = new RandomDateCollection(
+            new UShort(1),
+            new MinimumRandom()
+        ).Single();
+
+        Assert.Equal(1, date.Year.NumberValue);
+        Assert.Equal(1, date.Month.NumberValue);
+        Assert.Equal(1, date.Day.NumberValue);
+    }
+
+    [Fact]
+    public void ProduceLastSupportedDate()
+    {
+        IDate date = new RandomDateCollection(
+            new UShort(1),
+            new MaximumRandom()
+        ).Single();
+
+        Assert.Equal(9999, date.Year.NumberValue);
+        Assert.Equal(12, date.Month.NumberValue);
+        Assert.Equal(31, date.Day.NumberValue);
+    }
+
+    [Fact]
     public void ProduceCorrectDate()
     {
         Random random = new Random();

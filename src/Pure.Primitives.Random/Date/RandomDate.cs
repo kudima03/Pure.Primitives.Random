@@ -16,11 +16,7 @@ public sealed record RandomDate : IDate
     public RandomDate(Random random)
         : this(
             new Lazy<DateOnly>(() =>
-                DateOnly.MinValue.AddDays(
-                    random.Next(
-                        (System.DateTime.MaxValue - System.DateTime.MinValue).Days
-                    )
-                )
+                DateOnly.FromDayNumber(random.Next(DateOnly.MaxValue.DayNumber + 1))
             )
         )
     { }

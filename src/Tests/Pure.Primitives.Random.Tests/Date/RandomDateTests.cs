@@ -8,6 +8,26 @@ using Random = System.Random;
 public sealed record RandomDateTests
 {
     [Fact]
+    public void ProduceFirstSupportedDate()
+    {
+        IDate date = new RandomDate(new MinimumRandom());
+
+        Assert.Equal(1, date.Year.NumberValue);
+        Assert.Equal(1, date.Month.NumberValue);
+        Assert.Equal(1, date.Day.NumberValue);
+    }
+
+    [Fact]
+    public void ProduceLastSupportedDate()
+    {
+        IDate date = new RandomDate(new MaximumRandom());
+
+        Assert.Equal(9999, date.Year.NumberValue);
+        Assert.Equal(12, date.Month.NumberValue);
+        Assert.Equal(31, date.Day.NumberValue);
+    }
+
+    [Fact]
     public void ProduceCorrectDate()
     {
         Random random = new Random();
