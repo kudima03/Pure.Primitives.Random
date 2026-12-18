@@ -26,7 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
     differ too, because the characters now come from the same `Random`.
   - `RandomDate`, `RandomDateTime` and their collections: a date can be one
     day later than before.
-- Updated the `Pure.Primitives` dependency from 3.8.0 to 4.0.0.
+- Updated the `Pure.Primitives` dependency from 3.8.0 to 4.1.0.
 
 ### Fixed
 
