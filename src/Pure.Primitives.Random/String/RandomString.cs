@@ -17,7 +17,7 @@ public sealed record RandomString : IString
         : this(Random.Shared) { }
 
     public RandomString(Random random)
-        : this(new RandomUShort(random)) { }
+        : this(new RandomUShort(random), random) { }
 
     public RandomString(INumber<ushort> length)
         : this(length, Random.Shared) { }

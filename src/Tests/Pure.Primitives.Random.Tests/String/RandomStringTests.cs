@@ -24,6 +24,22 @@ public sealed record RandomStringTests
     }
 
     [Fact]
+    public void ProduceEqualStringsWithEqualSeeds()
+    {
+        Assert.Equal(
+            new RandomString(new Random(42)).TextValue,
+            new RandomString(new Random(42)).TextValue
+        );
+    }
+
+    [Fact]
+    public void ProduceCharactersOnlyFromProvidedRandom()
+    {
+        IString str = new RandomString(new MaximumRandom());
+        Assert.Equal([(char)(char.MaxValue - 1)], str.TextValue.Distinct());
+    }
+
+    [Fact]
     public void ExcludeMaximumCharacter()
     {
         IString str = new RandomString(new UShort(1000), new Char('a'), new Char('b'));

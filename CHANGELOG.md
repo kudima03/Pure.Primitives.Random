@@ -19,6 +19,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Values produced by a given seed change for the types fixed below. Update
   any test that expects specific values from a seeded `Random`:
   - `RandomDayOfWeek` and `RandomDayOfWeekCollection`: most days differ.
+  - `RandomString(Random)`: the characters now depend on the seed. The length
+    for a given seed is unchanged.
   - `RandomStringCollection(Random)` and
     `RandomStringCollection(INumber<ushort>, Random)`: the string lengths can
     differ too, because the characters now come from the same `Random`.
@@ -30,6 +32,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `RandomDayOfWeek` and `RandomDayOfWeekCollection` no longer generate `0`,
   which is not a day of the week. They generate only 1 (Monday) to 7 (Sunday).
+- `RandomString(Random)` now uses the given `Random` for the characters, not
+  only for the length, so equal seeds give equal strings.
 - `RandomStringCollection(Random)` and
   `RandomStringCollection(INumber<ushort>, Random)` now use the given `Random`
   for the characters, not only for the lengths. Equal seeds therefore give
