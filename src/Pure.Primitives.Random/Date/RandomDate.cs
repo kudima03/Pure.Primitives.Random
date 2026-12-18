@@ -36,6 +36,11 @@ public sealed record RandomDate : IDate
 
     public INumber<ushort> Year => new UShort((ushort)_lazyDateOnly.Value.Year);
 
+    public bool Equals(RandomDate? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

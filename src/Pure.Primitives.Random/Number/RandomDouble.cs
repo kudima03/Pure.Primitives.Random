@@ -21,6 +21,11 @@ public sealed record RandomDouble : INumber<double>
 
     public double NumberValue => _lazyValue.Value;
 
+    public bool Equals(RandomDouble? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

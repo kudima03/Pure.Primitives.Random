@@ -56,6 +56,11 @@ public sealed record RandomUShortCollection : IEnumerable<INumber<ushort>>
             .GetEnumerator();
     }
 
+    public bool Equals(RandomUShortCollection? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

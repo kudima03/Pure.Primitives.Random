@@ -34,6 +34,11 @@ public sealed record RandomFloatCollection : IEnumerable<INumber<float>>
             .GetEnumerator();
     }
 
+    public bool Equals(RandomFloatCollection? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

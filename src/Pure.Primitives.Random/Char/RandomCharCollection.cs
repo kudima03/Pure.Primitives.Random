@@ -36,6 +36,11 @@ public sealed record RandomCharCollection : IEnumerable<IChar>
             .GetEnumerator();
     }
 
+    public bool Equals(RandomCharCollection? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

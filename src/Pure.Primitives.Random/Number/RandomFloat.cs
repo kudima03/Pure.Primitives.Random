@@ -21,6 +21,11 @@ public sealed record RandomFloat : INumber<float>
 
     public float NumberValue => _lazyValue.Value;
 
+    public bool Equals(RandomFloat? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

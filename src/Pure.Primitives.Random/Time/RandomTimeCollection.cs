@@ -36,6 +36,11 @@ public sealed record RandomTimeCollection : IEnumerable<ITime>
             .GetEnumerator();
     }
 
+    public bool Equals(RandomTimeCollection? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

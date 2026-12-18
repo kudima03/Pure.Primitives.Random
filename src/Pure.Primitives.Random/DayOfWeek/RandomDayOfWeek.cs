@@ -22,6 +22,11 @@ public sealed record RandomDayOfWeek : IDayOfWeek
 
     public INumber<ushort> DayNumberValue { get; }
 
+    public bool Equals(RandomDayOfWeek? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -67,6 +67,11 @@ public sealed record RandomStringCollection : IEnumerable<IString>
         }
     }
 
+    public bool Equals(RandomStringCollection? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -31,6 +31,11 @@ public sealed record RandomUShort : INumber<ushort>
 
     public ushort NumberValue => _lazyValue.Value;
 
+    public bool Equals(RandomUShort? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

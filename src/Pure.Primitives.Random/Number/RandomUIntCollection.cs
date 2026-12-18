@@ -56,6 +56,11 @@ public sealed record RandomUIntCollection : IEnumerable<INumber<uint>>
             .GetEnumerator();
     }
 
+    public bool Equals(RandomUIntCollection? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

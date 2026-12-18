@@ -54,6 +54,7 @@ Each collection type implements `IEnumerable<T>` and yields a random number of r
 ## Design Principles
 
 - **Interface-conforming** — all types implement `Pure.Primitives.Abstractions` interfaces.
+- **No structural equality** — `Equals`, `GetHashCode` and `ToString` throw `NotSupportedException`; compare the underlying values instead.
 - **AOT-compatible** — no reflection; fully compatible with Native AOT.
 
 ## Dependencies

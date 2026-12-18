@@ -28,6 +28,11 @@ public sealed record RandomInt : INumber<int>
 
     public int NumberValue => _lazyValue.Value;
 
+    public bool Equals(RandomInt? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

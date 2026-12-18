@@ -36,6 +36,11 @@ public sealed record RandomDateCollection : IEnumerable<IDate>
             .GetEnumerator();
     }
 
+    public bool Equals(RandomDateCollection? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
