@@ -6,6 +6,8 @@ using Pure.Primitives.Random.String;
 
 namespace Pure.Primitives.Random.Tests.String;
 
+using Random = System.Random;
+
 public sealed record RandomStringCollectionTests
 {
     [Fact]
@@ -17,6 +19,67 @@ public sealed record RandomStringCollectionTests
         ];
 
         Assert.InRange(lengths.Distinct().Count(), 49, 50);
+    }
+
+    [Fact]
+    public void ProduceEqualStringsWithEqualSeeds()
+    {
+        IEnumerable<string> first =
+        [
+            .. new RandomStringCollection(new Random(42))
+                .Take(3)
+                .Select(x => x.TextValue),
+        ];
+
+        IEnumerable<string> second =
+        [
+            .. new RandomStringCollection(new Random(42))
+                .Take(3)
+                .Select(x => x.TextValue),
+        ];
+
+        Assert.Equal(first, second);
+    }
+
+    [Fact]
+    public void ProduceEqualStringsWithEqualSeedsAndCount()
+    {
+        IEnumerable<string> first =
+        [
+            .. new RandomStringCollection(new UShort(3), new Random(42)).Select(x =>
+                x.TextValue
+            ),
+        ];
+
+        IEnumerable<string> second =
+        [
+            .. new RandomStringCollection(new UShort(3), new Random(42)).Select(x =>
+                x.TextValue
+            ),
+        ];
+
+        Assert.Equal(first, second);
+    }
+
+    [Fact]
+    public void ProduceCharactersOnlyFromProvidedRandom()
+    {
+        IEnumerable<char> symbols = new RandomStringCollection(new MaximumRandom())
+            .Take(3)
+            .SelectMany(x => x.TextValue);
+
+        Assert.Equal([(char)(char.MaxValue - 1)], symbols.Distinct());
+    }
+
+    [Fact]
+    public void ProduceCharactersOnlyFromProvidedRandomWithCount()
+    {
+        IEnumerable<char> symbols = new RandomStringCollection(
+            new UShort(3),
+            new MaximumRandom()
+        ).SelectMany(x => x.TextValue);
+
+        Assert.Equal([(char)(char.MaxValue - 1)], symbols.Distinct());
     }
 
     [Fact]

@@ -25,7 +25,7 @@ public sealed record RandomStringCollection : IEnumerable<IString>
         : this(count, Random.Shared) { }
 
     public RandomStringCollection(INumber<ushort> count, Random random)
-        : this(count, new RandomUShortCollection(count, random)) { }
+        : this(count, new RandomUShortCollection(count, random), random) { }
 
     public RandomStringCollection(INumber<ushort> count, INumber<ushort> length)
         : this(count, length, Random.Shared) { }
